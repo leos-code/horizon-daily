@@ -30,6 +30,12 @@ nav{display:flex;gap:14px}
 .issues small{margin-left:12px;color:#596874}
 .issues span{display:block;color:#222c35;font-size:.94em;margin-top:4px}
 @media(max-width:390px){nav{gap:10px;font-size:13px}header>a{font-size:15px}}
+.omitted{margin:1.4rem 0;font-size:.95em}
+.omitted summary{cursor:pointer;color:#096967;font-weight:600;padding:10px 12px;background:#f1f6f5;border-radius:6px}
+.omitted summary:hover{background:#e6f1ee}
+.omitted li{padding:.65em 0;border-bottom:1px solid #e5ebeb;margin:0;line-height:1.5}
+.omitted li::marker,.omitted small{color:#596874;font-variant-numeric:tabular-nums}
+.omitted small{display:block;margin-top:.25em}
 </style>
 <header><a href="{{ '/' | relative_url }}">Horizon Daily</a><nav><a href="{{ '/' | relative_url }}">最新日报</a><a href="{{ '/archive/' | relative_url }}">历史日报</a><a href="{{ '/feed-zh.xml' | relative_url }}">RSS</a></nav></header>
 <main>
