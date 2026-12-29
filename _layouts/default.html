@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ page.title | escape }} · Horizon Daily</title>
+<link rel="alternate" type="application/atom+xml" href="{{ '/feed-zh.xml' | relative_url }}">
+<style>
+*{box-sizing:border-box}
+body{margin:auto;max-width:48rem;padding:0 20px 5rem;color:#222c35;font:17px/1.85 system-ui,sans-serif;overflow-wrap:anywhere}
+header{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #dde4e6;min-height:50px;font-size:14px}
+header a:first-child{font-size:17px;font-weight:700;color:inherit}
+a{color:#096967;text-decoration:none}
+a:hover,a:focus{text-decoration:underline}
+h1,h2,h3{line-height:1.5;margin:1.5em 0 .6em}
+h1{font-size:1.35em;margin-top:1em}
+h2{font-size:1.25em}h3{font-size:1.12em}
+blockquote{margin:0;color:#596874;font-size:.9em}
+p{margin:.75em 0}
+hr{border:0;border-top:1px solid #dde4e6;margin:1.25em 0}
+ol,ul{padding-left:1.6em;margin:.35em 0 1em}
+li{margin:.4em 0;line-height:1.65}
+img,pre,table{max-width:100%;overflow:auto}
+[id]{scroll-margin-top:1em}
+@media(max-width:540px){body{padding-inline:16px;font-size:16px}header{min-height:44px}}
+</style>
+<header><a href="{{ '/' | relative_url }}">Horizon Daily</a><a href="{{ '/feed-zh.xml' | relative_url }}">订阅 RSS</a></header>
+<main>
+{% if page.date %}<h1>{{ page.title | escape }}</h1>{% endif %}
+{{ content }}
+</main>
+</html>
