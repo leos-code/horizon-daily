@@ -8,7 +8,7 @@
 *{box-sizing:border-box}
 body{margin:auto;max-width:48rem;padding:0 20px 5rem;color:#222c35;font:17px/1.85 system-ui,sans-serif;overflow-wrap:anywhere}
 header{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #dde4e6;min-height:50px;font-size:14px}
-header a:first-child{font-size:17px;font-weight:700;color:inherit}
+header>a{font-size:17px;font-weight:700;color:inherit}
 a{color:#096967;text-decoration:none}
 a:hover,a:focus{text-decoration:underline}
 h1,h2,h3{line-height:1.5;margin:1.5em 0 .6em}
@@ -22,8 +22,16 @@ li{margin:.4em 0;line-height:1.65}
 img,pre,table{max-width:100%;overflow:auto}
 [id]{scroll-margin-top:1em}
 @media(max-width:540px){body{padding-inline:16px;font-size:16px}header{min-height:44px}}
+nav{display:flex;gap:14px}
+.issues{list-style:none;padding:0}
+.issues li{margin:0;border-top:1px solid #dde4e6}
+.issues a{display:block;padding:14px 0}
+.issues time{font-weight:650;font-variant-numeric:tabular-nums}
+.issues small{margin-left:12px;color:#596874}
+.issues span{display:block;color:#222c35;font-size:.94em;margin-top:4px}
+@media(max-width:390px){nav{gap:10px;font-size:13px}header>a{font-size:15px}}
 </style>
-<header><a href="{{ '/' | relative_url }}">Horizon Daily</a><a href="{{ '/feed-zh.xml' | relative_url }}">订阅 RSS</a></header>
+<header><a href="{{ '/' | relative_url }}">Horizon Daily</a><nav><a href="{{ '/' | relative_url }}">最新日报</a><a href="{{ '/archive/' | relative_url }}">历史日报</a><a href="{{ '/feed-zh.xml' | relative_url }}">RSS</a></nav></header>
 <main>
 {% if page.date %}<h1>{{ page.title | escape }}</h1>{% endif %}
 {{ content }}

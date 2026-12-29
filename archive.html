@@ -1,0 +1,25 @@
+---
+layout: default
+title: 历史日报
+permalink: /archive/
+---
+<h1>历史日报</h1>
+{% assign weekdays = "日,一,二,三,四,五,六" | split: "," %}
+<ol class="issues">
+{% for post in site.posts %}
+  {% assign day = post.date | date: "%w" | plus: 0 %}
+  {% assign date = post.date | date: "%Y-%m-%d" %}
+  {% assign entries = post.content | split: 'href="#item-' %}
+  {% if entries.size > 1 %}
+    {% assign highlight = entries[1] | split: '</a>' | first | split: '">' | last | strip_html %}
+  {% else %}
+    {% assign entries = post.content | split: '](#item-' %}
+    {% assign highlight = entries[0] | split: '1. [' | last | escape %}
+  {% endif %}
+  <li><a href="{{ post.url | relative_url }}">
+    <time datetime="{{ date }}">{{ date }} · 星期{{ weekdays[day] }}</time>
+    {% if entries.size > 1 %}<small>{{ entries.size | minus: 1 }} 条资讯</small>
+    <span>{{ highlight }}</span>{% endif %}
+  </a></li>
+{% endfor %}
+</ol>
