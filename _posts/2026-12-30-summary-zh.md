@@ -7,233 +7,186 @@ permalink: /2026-12-30/
 ---
 
 {% raw %}
-> 从 50 条内容中筛选出 10 条重要资讯。
+> 从 64 条内容中筛选出 9 条重要资讯。
 
 ---
 
 **科技新闻**
-1. [glibc 26 年本地提权漏洞](#item-tech-news-1) ⭐️ 8.0/10<span class="en-title" lang="en">glibc local privilege escalation vulnerability from 26 years ago</span>
-2. [Google 测试环境遭未授权外传](#item-tech-news-2) ⭐️ 8.0/10<span class="en-title" lang="en">Unauthorized exfiltration from Google testing environment</span>
-3. [MD5+SHA-1 双重碰撞](#item-tech-news-3) ⭐️ 8.0/10<span class="en-title" lang="en">kpdyer/dualcoll — A dual MD5 and SHA-1 collision</span>
-4. [agent-wechat 登上 GitHub 日榜](#item-tech-news-4) ⭐️ 7.0/10<span class="en-title" lang="en">thisnick/agent-wechat trends on GitHub</span>
-5. [raea：AI 驱动的跨平台渲染引擎](#item-tech-news-5) ⭐️ 7.0/10<span class="en-title" lang="en">shinyobjectz/raea — An AI-powered cross-platform rendering engine</span>
-6. [RAGFlow 持续走热](#item-tech-news-6) ⭐️ 7.0/10<span class="en-title" lang="en">infiniflow/ragflow continues to gain traction</span>
-7. [从零构建语言模型](#item-tech-news-7) ⭐️ 7.0/10<span class="en-title" lang="en">Building a language model from scratch</span>
-8. [ReBound：Mamba 预填充边界剪枝](#item-tech-news-8) ⭐️ 7.0/10<span class="en-title" lang="en">ReBound: Mamba prefill boundary pruning</span>
-
-**科技博客**
-1. [MAGI-2 的 vLLM-Omni 首日支持](#item-tech-blog-1) ⭐️ 8.0/10<span class="en-title" lang="en">Day-zero support for MAGI-2 in vLLM-Omni</span>
-2. [MiniCPM-o 5.5 全双工工具调用](#item-tech-blog-2) ⭐️ 8.0/10<span class="en-title" lang="en">MiniCPM-o 5.5 full-duplex tool calling</span>
+1. [谷歌披露测试环境代码外泄](#item-tech-news-1) ⭐️ 8.0/10<span class="en-title" lang="en">Unauthorized exfiltration from a testing environment</span>
+2. [ConfusedTCP：Linux 默认配置远程内核内存破坏](#item-tech-news-2) ⭐️ 8.0/10<span class="en-title" lang="en">ConfusedTCP: Linux remote kernel memory corruption on default configuration</span>
+3. [Cetus：MoE 多租户部署能效研究](#item-tech-news-3) ⭐️ 8.0/10<span class="en-title" lang="en">Cetus: Characterizing Energy-Efficient Multi-Tenant MoE Deployment Decisions on Limited Heterogeneous Resources</span>
+4. [Aevum：LLM 推理的确定性回放验证](#item-tech-news-4) ⭐️ 8.0/10<span class="en-title" lang="en">Aevum: Accurate and Scalable Verification of LLM Inference via Deterministic Replay</span>
+5. [RelShield：面向关系数据的最宽松护盾](#item-tech-news-5) ⭐️ 8.0/10<span class="en-title" lang="en">RelShield: Maximally Permissive Shields for Tool-Using Agents over Relational Data</span>
+6. [Decepticon 登上 GitHub 热榜](#item-tech-news-6) ⭐️ 7.0/10<span class="en-title" lang="en">BitterSecurity/Decepticon on GitHub Trending</span>
+7. [agent-wechat 登上 GitHub 热榜](#item-tech-news-7) ⭐️ 7.0/10<span class="en-title" lang="en">thisnick/agent-wechat on GitHub Trending</span>
+8. [raea：TypeScript 渲染引擎](#item-tech-news-8) ⭐️ 7.0/10<span class="en-title" lang="en">shinyobjectz/raea, a TypeScript rendering engine</span>
+9. [RAGFlow 登上 GitHub 热榜](#item-tech-news-9) ⭐️ 7.0/10<span class="en-title" lang="en">infiniflow/ragflow on GitHub Trending</span>
 
 ---
 
 ## 科技新闻
 
 <a id="item-tech-news-1"></a>
-### [glibc 26 年本地提权漏洞](https://wakefield.co/research/glibc-local-privilege-escalation) ⭐️ 8.0/10<span class="en-title" lang="en">glibc local privilege escalation vulnerability from 26 years ago</span>
+### [谷歌披露测试环境代码外泄](https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/) ⭐️ 8.0/10<span class="en-title" lang="en">Unauthorized exfiltration from a testing environment</span>
 
-Wakefield 发布了一篇研究，称一个存在 26 年的 glibc 漏洞可让本地攻击者在无需密码的情况下通过 setuid 程序获得 root 权限。该研究把问题归因于 glibc 的环境变量处理，相关修复已在 Ubuntu 和 Debian 上可用；外部报道还将其标识为 CVE-2026-136270。文章本身强调这是本地权限提升问题，而不是远程利用。
-
-hackernews · MrFinch · 12月29日 20:01 · [社区讨论](https://news.ycombinator.com/item?id=51109070)
-
-**「背景」** glibc 是 Linux 系统中广泛使用的 C 标准库，setuid 程序会以更高权限运行，因此这类程序中的环境变量处理错误常会演变为提权漏洞。外部报道提到，该问题与 AT\_SECURE 程序中的 OUTPUT\_CHARSET 环境变量有关，并且修复已进入 Ubuntu 和 Debian 的补丁渠道。该研究页还显示作者复现了该漏洞并协助 glibc 修复。
-
-**「影响」** 如果系统仍在使用受影响的 glibc 版本，拥有本地账户的攻击者可能借助 setuid 二进制文件提升到 root，因此管理员需要尽快检查发行版更新并应用补丁。外部资料称该问题已在 Debian、Ubuntu、RHEL、Fedora、Amazon Linux 和 Arch 上被复现，说明影响面可能跨多个主流发行版。
-
-**「社区讨论」** 评论区里，BoppreH 认为这类问题暴露了“字符串操作”设计的脆弱性，并逐条指出了黑名单、可编程字符集规则、未知选项被忽略以及 NUL 终止等复杂性。也有读者表示文章难读，并提到没有看到 exploit.py，因此无法自行验证漏洞是否可复现。
-
-<details><summary>参考链接</summary>
-<ul>
-<li><a href="https://wakefield.co/research/glibc-local-privilege-escalation">glibc local root bug, CVE-2026-136270 · Wakefield</a></li>
-<li><a href="https://aviatrix.ai/threat-research-center/26-year-old-glibc-flaw-local-privilege-escalation-ubuntu-debian-cve-2026-136270/">CVE-2026-136270: 26-Year-Old glibc Flaw Enables Local ...</a></li>
-
-</ul>
-</details>
-
-**标签**: `#Linux security`, `#glibc`, `#privilege escalation`, `#systems programming`
-
----
-
-<a id="item-tech-news-2"></a>
-### [Google 测试环境遭未授权外传](https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/) ⭐️ 8.0/10<span class="en-title" lang="en">Unauthorized exfiltration from Google testing environment</span>
-
-Google 称，其在 2026 年 12 月 24 日和 25 日发现了针对一个独立云测试环境的未授权外部访问。该环境托管 Gemini 模型，事件涉及从两个广泛可用的 AI 模型版本中获取代码，但 Google 表示没有迹象显示其他模型或用户数据被访问。
+谷歌披露，12 月 24 日至 25 日，其一个独立的云端测试环境遭到未授权访问，攻击者利用与员工凭证相关的漏洞，获取了两款广泛可用的 Gemini 模型版本代码的副本：Gemini 4 Hydrogen 和 Gemini 4 Carbon。谷歌称安全团队已阻止攻击者继续访问，并表示目前没有迹象显示其他模型或用户数据被访问。
 
 hackernews · acossta · 12月29日 14:16 · [社区讨论](https://news.ycombinator.com/item?id=51104011)
 
-**「背景」** Google 的博客说明，这起事件发生在一个“独立的云测试环境”中，而不是面向用户的生产系统。相关报道把它描述为一次针对 AI 模型测试基础设施的入侵，因此争议重点在于模型代码和内部环境的安全，而不是终端用户数据泄露。
+**「背景」** 这起事件发生在一个“独立的云端测试环境”中，谷歌将其描述为用于托管 Gemini 模型的测试系统，而不是面向用户的生产环境。谷歌是在 12 月 29 日公开披露此事的，相关报道也提到公司向美国证券交易委员会提交了 8-K 文件。
 
-**「影响」** 对 Google 而言，这起事件的直接后果是其两款广泛可用 AI 模型版本的代码可能被外泄，带来知识产权和模型安全方面的风险。对使用或评估这些模型的开发者来说，现阶段需要关注的是 Google 是否会因此调整测试环境访问控制或发布后续安全说明。
+**「影响」** 对使用或研究 Gemini 相关系统的开发者和竞争对手来说，这意味着被泄露的是模型代码而非用户数据；因此，后续需要关注这些代码是否会被用于逆向分析、复现或进一步攻击相关基础设施。谷歌同时表示，当前没有证据表明其他模型或用户数据受到影响。
 
-**「社区讨论」** 评论区最有价值的分歧在于事件性质：有人认为这更像是“代码被拿走”而非用户数据泄露，也有人对博客中“代码”和“模型”表述不一致感到困惑。另一些评论则把焦点放在 Google 为何公开披露此事，以及这是否反映出零信任等防护仍可能被绕过。
+**「社区讨论」** 评论区最集中的疑问是事件披露的边界：有人认为“没有用户数据泄露”是积极信号，但也有人指出，博客里先说拿到了“两款模型的代码”，后面又说“没有迹象表明访问了其他模型”，因此很难判断实际被拿走的到底是什么。另一些评论则把焦点放在谷歌为何公开披露，以及这是否反映出更广泛的模型安全与行业竞争问题。
 
 <details><summary>参考链接</summary>
 <ul>
 <li><a href="https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/">Unauthorized exfiltration from a testing environment</a></li>
+<li><a href="https://tech.yahoo.com/ai/gemini/articles/hackers-stole-code-gemini-4-164108206.html">Hackers Stole Code From Gemini 4 AI Models, Google Says</a></li>
+<li><a href="https://www.theguardian.com/technology/2026/dec/29/google-says-hackers-stole-code-linked-to-gemini-ai-models-over-christmas">Cyber-attackers steal code linked to Google’s Gemini AI models</a></li>
+<li><a href="https://steamdb.com/en/ai/google-gemini-4-code-stolen">Hacker copied code of Gemini 4 Hydrogen and Carbon, Google says...</a></li>
+<li><a href="https://dailycaller.com/2026/12/29/hacker-google-employee-credentials-steal-gemini-ai-code/">REPORT: FBI Investigating Hacking Theft Of Proprietary Code From...</a></li>
 
 </ul>
 </details>
 
-**标签**: `#AI security`, `#cloud security`, `#model code`, `#Google`, `#cybersecurity`
+**标签**: `#AI security`, `#data exfiltration`, `#model code`, `#Google`, `#cybersecurity`
+
+---
+
+<a id="item-tech-news-2"></a>
+### [ConfusedTCP：Linux 默认配置远程内核内存破坏](https://www.openwall.com/lists/oss-security/2026/12/29/9) ⭐️ 8.0/10<span class="en-title" lang="en">ConfusedTCP: Linux remote kernel memory corruption on default configuration</span>
+
+一份针对 Linux 内核的安全披露称，名为 ConfusedTCP 的漏洞在默认配置下可触发远程内核内存破坏。公开材料指出，这个问题会让内核跟随一个错误指针并修改每 CPU 统计计数器，后果可能是内核崩溃，甚至远程代码执行。该披露目前是漏洞报告与修复讨论，不是已独立验证的利用结果。
+
+hackernews · agusnicco · 12月29日 20:17 · [社区讨论](https://news.ycombinator.com/item?id=51109304)
+
+**「背景」** 公开检索到的技术说明称，这个远程内存破坏路径自 Linux v3.6（2012-09-30）起就已存在。它与 TCP/IPv6 相关的内核路径有关，因此在默认配置下也可能影响到启用相关网络栈的系统。
+
+**「社区讨论」** 评论区主要集中在缓解和披露时机上。有人指出邮件列表归档里的 iptables 命令被混淆了，给出了更正后的命令；也有人质疑这类漏洞为何会在补丁之后才公开，并讨论了 IPv6 相关设计是否本身就增加了复杂度。
+
+<details><summary>参考链接</summary>
+<ul>
+<li><a href="https://www.openwall.com/lists/oss-security/2026/12/29/9">oss - security - CVE- 2026 -157840 &quot; ConfusedTCP &quot;: Linux remote ...</a></li>
+
+</ul>
+</details>
+
+**标签**: `#linux-kernel`, `#security-vulnerability`, `#systems-programming`, `#networking`
 
 ---
 
 <a id="item-tech-news-3"></a>
-### [MD5+SHA-1 双重碰撞](https://github.com/kpdyer/dualcoll) ⭐️ 8.0/10<span class="en-title" lang="en">kpdyer/dualcoll — A dual MD5 and SHA-1 collision</span>
+### [Cetus：MoE 多租户部署能效研究](https://arxiv.org/abs/2612.45601) ⭐️ 8.0/10<span class="en-title" lang="en">Cetus: Characterizing Energy-Efficient Multi-Tenant MoE Deployment Decisions on Limited Heterogeneous Resources</span>
 
-kpdyer 发布了 dualcoll 项目，展示了针对 MD5 + SHA-1 以及 MD5 + SHA-0 组合的实际碰撞构造。根据项目页的说明，这不仅能生成同时满足两种摘要的碰撞文件，还能构造多碰撞：例如 1,024 个不同文件共享同一个 MD5 和同一个 SHA-0 摘要。
+这篇 arXiv 论文提出并评估了 Cetus，用于分析在资源受限的异构工作站上进行多租户 MoE 大模型部署时的能效与延迟权衡。作者覆盖了 10 个 MoE 模型和 1 个稠密模型、580 种部署场景，发现延迟最优配置可能带来更高能耗，而分别为每个租户独立优化配置也可能降低系统整体效率。论文还报告，在 36% 的以省电为目标的多租户场景中，GPU 共享可将最优功耗至少降低 5%。
 
-hackernews · kpdyer · 12月29日 17:38 · [社区讨论](https://news.ycombinator.com/item?id=51107070)
+rss · arXiv cs.AI · 12月30日 05:00
 
-**「背景」** 该项目延续了对旧式哈希组合设计的研究脉络：SHA-1 的单独碰撞早已可行，而 MD5 也长期被认为不再适合依赖其碰撞抗性。项目页还提到，他们可以在 16 个 CPU 核心上不到两分钟内从头生成可碰撞的 PDF，这说明这类组合并不再提供人们曾经期望的安全余量。
+**「背景」** MoE（Mixture-of-Experts）模型会把计算和显存压力分散到不同专家上，因此在 GPU 和 CPU 之间做灵活放置时，部署空间比传统稠密模型更大。对于同时服务多个租户的 LLM 系统来说，如何在有限硬件上兼顾各租户的延迟要求与整体能耗，正是这类研究要解决的核心问题。
 
-**「影响」** 对仍在把 MD5 与 SHA-1 组合使用的协议或系统来说，这类结果意味着“两个都用上”并不自动等于安全；如果设计依赖的是碰撞抗性，就需要尽快迁移到更现代的哈希方案。社区讨论还指出，攻击思路并非同时直接攻破两个哈希，而是先利用现成的 SHA-1 碰撞，再用相同后缀去配合 MD5，这会显著降低构造难度。
+**「影响」** 对做多租户 LLM 推理部署的系统工程师来说，这项工作给出的直接启示是：不能只按单租户延迟或单点配置来选部署方案，否则可能牺牲系统级能效。论文还表明，在仅知道硬件和模型规格时，基于这些信息的代理方法已经能在 50%–63% 的 494 个省电场景中找到接近参考最优功耗（5% 以内）的部署，而选择性地额外剖析 4 个配置可把这一比例提高到 70%。
 
-**「社区讨论」** 评论区最有价值的观点是，这个结果更像是“先做出 SHA-1 碰撞，再用同一后缀让 MD5 也碰撞”，因此复杂度接近两步相加而不是同时求解两种碰撞。另有评论提到 TLS 1.0 曾把 MD5 和 SHA-1 组合用于握手摘要，说明这种研究对旧协议设计有直接现实意义。
-
-<details><summary>参考链接</summary>
-<ul>
-<li><a href="https://github.com/kpdyer/dualcoll">GitHub - kpdyer / dualcoll : The First Collisions for MD 5 + SHA - 1 and...</a></li>
-<li><a href="https://shattered.io/">Shattered: Gaming, AI, Security &amp; PC Hardware News</a></li>
-<li><a href="https://calculator-toolbox.com/apps/learn/sec-cryptography/md5-sha1-collisions/">MD5 and SHA-1: A History of Collisions - calculator-toolbox.com</a></li>
-
-</ul>
-</details>
-
-**标签**: `#cryptography`, `#hash functions`, `#security research`, `#protocol design`
+**标签**: `#LLM serving`, `#Mixture-of-Experts`, `#energy efficiency`, `#systems research`
 
 ---
 
 <a id="item-tech-news-4"></a>
-### [agent-wechat 登上 GitHub 日榜](https://github.com/thisnick/agent-wechat) ⭐️ 7.0/10<span class="en-title" lang="en">thisnick/agent-wechat trends on GitHub</span>
+### [Aevum：LLM 推理的确定性回放验证](https://arxiv.org/abs/2612.45611) ⭐️ 8.0/10<span class="en-title" lang="en">Aevum: Accurate and Scalable Verification of LLM Inference via Deterministic Replay</span>
 
-thisnick/agent-wechat 是一个用 Rust 编写的开源微信客户端替代方案，面向桌面端、CLI、HTTP API 和 AI agent 场景。根据 GitHub 日榜数据，该仓库当前共有 5,073 颗星，且当天新增 1,875 颗星，显示出明显的关注度上升。源描述将其定位为“OpenClaw”项目，并强调可在不运行官方微信客户端的情况下使用。
+这篇 arXiv 论文提出了 Aevum，一个用于验证大语言模型推理完整性的确定性回放框架。作者称它通过单次 prefill 代替逐 token 重新执行，并在需要的边界状态上选择性回放计算区域，从而降低重算成本；论文还声称其共享运行时可协调不同验证策略，并保持静态 CUDA Graph 执行。摘要给出的实验结果显示，Aevum 在验证吞吐量上相较现有基于重计算的验证方法可获得约 10 倍加速。
 
-github · thisnick · 12月29日 22:01
+rss · arXiv cs.AI · 12月30日 05:00
 
-**「背景」** 该项目的背景是：它试图把微信能力直接暴露给桌面应用、命令行工具和其他程序，而不是依赖官方客户端作为中介。项目站点和仓库说明都提到，它基于官方 WeChat for Linux 实现，并通过 HTTP API 让 wx CLI、OpenClaw 插件以及其他集成方访问同一套服务。
+**「背景」** 论文针对的是云平台托管和提供 LLM 推理时的一个现实问题：服务方可能在推理过程中偏离客户端指定的设置，但仍返回看似正确的结果。作者指出，现有基于证明和基于重计算的验证方法分别受限于证明生成成本和回放开销，因此难以实现广覆盖、低成本的审计。
 
-<details><summary>参考链接</summary>
-<ul>
-<li><a href="https://github.com/thisnick/agent-wechat">GitHub - thisnick/agent-wechat: Open source WeChat client ...</a></li>
-<li><a href="https://thisnick.github.io/agent-wechat/">Run WeChat on a server and use it from the CLI , AI agents or your...</a></li>
-
-</ul>
-</details>
-
-**标签**: `#open source`, `#Rust`, `#messaging clients`, `#AI agents`
+**标签**: `#LLM inference`, `#verification`, `#AI infrastructure`, `#cloud computing`, `#systems security`
 
 ---
 
 <a id="item-tech-news-5"></a>
-### [raea：AI 驱动的跨平台渲染引擎](https://github.com/shinyobjectz/raea) ⭐️ 7.0/10<span class="en-title" lang="en">shinyobjectz/raea — An AI-powered cross-platform rendering engine</span>
+### [RelShield：面向关系数据的最宽松护盾](https://arxiv.org/abs/2612.45692) ⭐️ 8.0/10<span class="en-title" lang="en">RelShield: Maximally Permissive Shields for Tool-Using Agents over Relational Data</span>
 
-shinyobjectz/raea 是一个开源的跨平台渲染引擎，主打让 AI 生成视频、动效、3D 内容和游戏，并以 React 和 TypeScript 作为创作接口，在用户自己的 GPU 上渲染。项目说明称其底层使用 Rust + Bevy，支持 macOS、Linux 和 Windows。该仓库在 GitHub 日榜中获得了 222 个新增星标，总星标数为 7,649。
+这篇论文提出了 RelShield，一个面向使用工具的语言代理的形式化“护盾”框架，直接从底层关系型应用状态上的一阶安全要求、工具规格、合法初始状态和不可控环境动作中综合出限制。作者给出最大宽松护盾的安全博弈不动点刻画，并证明在这种关系型设定下护盾综合是不可判定的；同时，他们还提出了一个通用的、符号化且正确的综合流程。论文还报告了在三个已建立的工具型代理基准构造的关系实例上的实现结果：在固定预算下，RelShield 为 97.6% 的实例综合出了最大宽松护盾。
 
-github · shinyobjectz · 12月29日 22:01
+rss · arXiv cs.AI · 12月30日 05:00
 
-**「背景」** Bevy 是一个基于 Rust 的游戏引擎/渲染框架，常用于构建跨平台图形应用。raea 将前端常见的 React 和 TypeScript 工作流与本地 GPU 渲染结合起来，目标是把“用代码描述内容”扩展到视频、3D 和游戏生成。
+**「背景」** 工具型语言代理可以自动化业务流程，但它们仍需要在修改数据时满足持续性的安全约束。此前常见的护栏通常只在简化后的状态视图上执行，这可能遗漏关系信息，从而要么放过不安全调用，要么误拦截本可安全执行的调用。
 
-**标签**: `#open source`, `#graphics`, `#AI tooling`, `#Rust`, `#TypeScript`
+**「影响」** 对构建或部署工具型代理的开发者来说，这项工作提供了一个直接针对底层关系状态的护盾综合方法，并且在某些可判定的实例类上还能给出“无需额外限制”的证明；这意味着实现者可以据此检查现有环境是否已经足以保证合规，而不必一律依赖更保守的拦截策略。
+
+**标签**: `#AI agents`, `#formal methods`, `#agent safety`, `#relational data`
 
 ---
 
 <a id="item-tech-news-6"></a>
-### [RAGFlow 持续走热](https://github.com/infiniflow/ragflow) ⭐️ 7.0/10<span class="en-title" lang="en">infiniflow/ragflow continues to gain traction</span>
+### [Decepticon 登上 GitHub 热榜](https://github.com/BitterSecurity/Decepticon) ⭐️ 7.0/10<span class="en-title" lang="en">BitterSecurity/Decepticon on GitHub Trending</span>
 
-GitHub 日榜显示，infiniflow/ragflow 继续获得高关注度：该仓库当前有 96,620 个 stars，今天新增 273 个。项目自述为“agent-native database”，即一个从 RAG 引擎演进而来的上下文基础设施，使用 Go 开发。
+BitterSecurity/Decepticon 是一个用 Python 编写的“Autonomous Hacking Agent for Red Team”项目，出现在 GitHub 每日趋势榜上。源信息显示它目前有 31,119 个星标，且当天新增 2,508 个星标，说明它正在获得快速关注。这里能确认的是项目热度和定位；源材料没有提供独立验证的技术评测或更细的功能细节。
 
-github · infiniflow · 12月29日 22:01
+github · BitterSecurity · 12月30日 09:53
 
-**「背景」** RAGFlow 的仓库描述强调它把检索增强生成（RAG）与 agent 能力结合，用来为 LLM 提供上下文层。外部资料也将其概括为面向文档理解、检索和 agent 工作流的开源上下文基础设施。
+**「背景」** 该仓库的公开描述将其定位为面向红队的自主攻击代理，相关外部页面还提到它以“operator-approved target”和“rules of engagement”为前提，并可选用 Plan 模式先规划再执行。由于当前来源只给出仓库简介和热度数据，这些工作流细节应视为项目方或第三方页面的说明，而不是已被独立验证的能力。
 
 <details><summary>参考链接</summary>
 <ul>
-<li><a href="https://github.com/infiniflow/ragflow">GitHub - infiniflow / ragflow : RAGFlow is an agent - native database ...</a></li>
-<li><a href="https://reporank.net/en/repo/infiniflow-ragflow.html">RAGFlow : Agent - Native RAG and Context Infrastructure - Open...</a></li>
+<li><a href="https://repowise.dev/repo/bittersecurity/decepticon">bittersecurity / decepticon on GitHub : install &amp; code quality</a></li>
 
 </ul>
 </details>
+
+**标签**: `#cybersecurity`, `#red teaming`, `#AI agents`, `#open source`
+
+---
+
+<a id="item-tech-news-7"></a>
+### [agent-wechat 登上 GitHub 热榜](https://github.com/thisnick/agent-wechat) ⭐️ 7.0/10<span class="en-title" lang="en">thisnick/agent-wechat on GitHub Trending</span>
+
+thisnick/agent-wechat 是一个用 Rust 编写的开源微信客户端替代方案，面向桌面端、CLI、HTTP API 和 AI agent 场景。根据 GitHub trending 日榜，它当前有 5,655 个星标，且当天新增 1,877 个星标，说明该项目正在快速获得关注。来源信息只表明它在热榜上升温，并未提供新的版本发布或功能变更细节。
+
+github · thisnick · 12月30日 09:53
+
+**「背景」** 项目主页介绍称，它可以让用户在服务器上运行微信账号，不必打开微信客户端，并支持从命令行读取聊天、发送消息和文件，也可以通过 HTTP API 接入自定义集成。外部页面还展示了桌面客户端界面，说明它不仅是命令行工具，也包含可视化使用方式。
+
+<details><summary>参考链接</summary>
+<ul>
+<li><a href="https://github.com/thisnick/agent-wechat">GitHub - thisnick / agent - wechat : Open source WeChat client ...</a></li>
+<li><a href="https://thisnick.github.io/agent-wechat/">agent - wechat | agent - wechat</a></li>
+
+</ul>
+</details>
+
+**标签**: `#open source`, `#Rust`, `#AI agents`, `#desktop software`, `#developer tools`
+
+---
+
+<a id="item-tech-news-8"></a>
+### [raea：TypeScript 渲染引擎](https://github.com/shinyobjectz/raea) ⭐️ 7.0/10<span class="en-title" lang="en">shinyobjectz/raea, a TypeScript rendering engine</span>
+
+shinyobjectz/raea 是一个开源 TypeScript 引擎，主打让 AI 直接生成视频、动效、3D 内容和游戏。仓库描述称它基于 Solid 和 Three.js，并在用户自己的 GPU 上渲染，支持 macOS、Linux 和 Windows。当前 GitHub 页面显示该仓库总星标为 8,557，今日新增 295 颗星，但源材料没有提供版本号、发布说明或独立性能结果。
+
+github · shinyobjectz · 12月30日 09:53
+
+**「背景」** 这类项目通常把“AI 生成内容”与本地图形渲染管线结合起来，重点在于把自然语言或代理式指令转成可执行的视觉场景。相比只做云端生成的工具，raea 强调跨平台桌面端和本地 GPU 渲染，这使它更接近图形引擎而不只是内容生成接口。
+
+**标签**: `#open source`, `#TypeScript`, `#3D graphics`, `#AI tooling`
+
+---
+
+<a id="item-tech-news-9"></a>
+### [RAGFlow 登上 GitHub 热榜](https://github.com/infiniflow/ragflow) ⭐️ 7.0/10<span class="en-title" lang="en">infiniflow/ragflow on GitHub Trending</span>
+
+RAGFlow（infiniflow/ragflow）今天出现在 GitHub 日榜，仓库总星标达到 96,956，单日新增 280 颗星。项目描述将其定位为“agent-native database”，即从 RAG 引擎演进而来的上下文基础设施；当前可见信息只说明热度上升，并未提供新的版本发布或性能结果。
+
+github · infiniflow · 12月30日 09:53
+
+**「背景」** RAGFlow 是一个面向检索增强生成（RAG）和 agent 场景的开源基础设施项目，仓库描述强调它已经从传统 RAG 引擎扩展为上下文基础设施。与近期其他上榜项目一样，这类 GitHub 热榜信息主要反映社区关注度，而不是独立验证的技术突破或正式发布。
 
 **标签**: `#retrieval-augmented generation`, `#open source`, `#AI infrastructure`, `#Go`
 
 ---
 
-<a id="item-tech-news-7"></a>
-### [从零构建语言模型](https://media.ccc.de/v/40c3-3594-small-quirky-needy-building-language-models-from-scratch) ⭐️ 7.0/10<span class="en-title" lang="en">Building a language model from scratch</span>
-
-这是一段关于“从零开始构建语言模型”的技术演讲视频，发布在 CCC 的 40C3 页面上。仅凭当前材料无法确认它展示了哪一版模型、训练规模或具体实现细节，但标题和社区讨论都指向它重点讲解了模型如何工作，以及它在语言表面形式之外会遗漏什么。
-
-hackernews · freelaptops · 12月29日 16:30 · [社区讨论](https://news.ycombinator.com/item?id=51106023)
-
-**「背景」** “从零构建语言模型”通常指不依赖现成大模型接口，而是自己实现数据处理、模型结构和训练流程。类似主题在课程和教程中也常见，例如 Stanford 的 CS336 课程就把语言模型的构建拆成数据收集、清洗、Transformer 构建和训练等步骤来讲解。
-
-**「社区讨论」** 有评论者最感兴趣的是幻灯片里提到的“遗漏项”，例如否定、量化、泛指、可能世界、意向性、情态和溯因等，并希望进一步解释这些概念为何会被模型表达得不好。也有人把话题转向实际可行性，询问是否能用 8GB 显存完成类似项目；另有一条明显是讽刺性的评论，声称这样做“很危险”。
-
-<details><summary>参考链接</summary>
-<ul>
-<li><a href="https://www.youtube.com/playlist?list=PLoROMvodv4rOY23Y0BoGoBGgQ1zmU_MT_">Stanford CS336 Language Modeling from Scratch I 2025 - YouTube</a></li>
-
-</ul>
-</details>
-
-**标签**: `#machine learning`, `#language models`, `#AI research`, `#technical talk`
-
----
-
-<a id="item-tech-news-8"></a>
-### [ReBound：Mamba 预填充边界剪枝](https://arxiv.org/abs/2612.41482) ⭐️ 7.0/10<span class="en-title" lang="en">ReBound: Mamba prefill boundary pruning</span>
-
-这篇 arXiv 论文提出了 ReBound，一种无需训练的、面向读出位置的边界剪枝方法，用来降低 Mamba 在 prefill 阶段的计算量，同时尽量保持模型质量。作者报告称，在 Mamba-1 2.8B 上实现 10% FLOP 降低时，lm-evaluation-harness 平均准确率为 68.0%，比基线低 0.62 分，WikiText-103 continuation 困惑度仅上升 0.61%。论文还给出七组打分消融，显示完整的 Δ+E+P 评分最好，并在另一个约 14.8% prefill-FLOP 降低点测得 1.15× 延迟加速和 1.157× 吞吐提升。
-
-rss · arXiv cs.AI · 12月29日 05:00
-
-**「背景」** Mamba 是一种选择性状态空间模型，主打线性序列长度扩展和高效推理；但这类模型在自回归解码之外，prefill 仍需要把提示词的每个 token 经过每一层。ReBound 试图针对这一瓶颈做优化：它不是只看局部 token 重要性，而是把最终 autoregressive readout 的位置也纳入剪枝决策。
-
-<details><summary>参考链接</summary>
-<ul>
-<li><a href="https://arxiv.org/abs/2312.00752">Mamba : Linear-Time Sequence Modeling with Selective State Spaces</a></li>
-
-</ul>
-</details>
-
-**标签**: `#Mamba`, `#efficient inference`, `#model pruning`, `#LLM systems`
-
----
-
-## 科技博客
-
-<a id="item-tech-blog-1"></a>
-### [MAGI-2 的 vLLM-Omni 首日支持](https://vllm.ai/blog/2026-12-29-magi2-day0) ⭐️ 8.0/10<span class="en-title" lang="en">Day-zero support for MAGI-2 in vLLM-Omni</span>
-
-rss · vLLM Blog · 12月29日 00:00
-
-**「背景」** vLLM-Omni 宣布对 Sand.ai 的 MAGI-2 提供首日支持，这是一款 482B 参数的扩散 Transformer，能同时生成视频和立体音频。作者用同一个十秒咖啡馆提示词，在 8 张 B300 上比较了四种路由专家配置，重点看显存、时延和输出差异。
-
-**「方案」** 文章先解释了 MAGI-2 如何把 25 fps、720p 的视频潜变量和音频 token 以及文本一起打包进单一序列，并在 16 步去噪中让同一套注意力同时约束两种模态。模型中间 36 层使用多头 latent MoE：每个路由头从 256 个专家里选 8 个，vLLM-Omni 通过按路由头分片，把专家和选择逻辑尽量留在本地，再用两次 all-to-all 交换把激活送回原 token 所在的 worker。作者随后比较了 FlashInfer 的不同精度路径：BF16、MXFP8 和 NVFP4 都只量化路由专家，注意力和共享分支保持原精度；在一次离线测量里，NVFP4 把峰值显存从 173.42 GiB 降到 89.41 GiB，但 RGB 误差也升到 7.23，而时间只从 113.36 秒变到 111.58 秒，说明省显存和画质损失之间存在明显权衡。接着文章把注意力单独拆开，介绍 Sol-Attn 如何把长序列按 64 token 分块，只对当前块、邻近块和高于阈值的块做全量注意力，其余块用块级统计近似；在 RTX PRO 6000 和 RTX 5090 上，93,795 token 的合成输入可获得约 3.5× 的算子级加速，但作者也明确指出这只是随机张量上的算子测试，不等同于完整视频生成。后半部分转向系统层面：在 H100 上，Sol-Attn 让预取更容易赶不上计算，4 秒片段里有 6.25% 的拷贝仍在飞行中，但总服务时间仍从 62.16 秒降到 39.81 秒；在 B200 上，把常驻层数从 8 提到 22 能减少每步 43.6% 的传输字节，却要付出更长的初始拷贝时间，单靠这组三步剖面还不能断言整段请求一定更快。最后，作者给出 8×B300 和 4×B300 的端到端离线结果：优化版分别把三种十秒工作负载的均值从 131.12 秒降到 120.57 秒、从 306.87 秒降到 246.03 秒，但也强调这些收益混合了专家内核、注意力调度和解码改动，不能简单归因于 GPU 数量翻倍。
-
-**「启示」** 这篇文章的核心结论是：面对超大 MoE 扩散模型，真正有效的优化不是单点提速，而是把路由、精度、注意力和权重驻留一起协同设计。vLLM-Omni 的价值在于，它把这些权衡做成了可测、可切换、可落地的工程路径。
-
-**标签**: `#moe`, `#diffusion-models`, `#inference-optimization`, `#memory-management`
-
----
-
-<a id="item-tech-blog-2"></a>
-### [MiniCPM-o 5.5 全双工工具调用](https://vllm.ai/blog/2026-12-29-minicpm-o-5-5) ⭐️ 8.0/10<span class="en-title" lang="en">MiniCPM-o 5.5 full-duplex tool calling</span>
-
-rss · vLLM Blog · 12月29日 00:00
-
-**「背景」** 这篇文章讨论的是一个很具体但很棘手的问题：语音模型在一边听用户说话、一边生成回复时，还要能及时发起工具调用，否则如果客户端等到第一段音频输出后才检查工具请求，就可能错过整次调用。作者把 MiniCPM-o 5.5 在 vLLM-Omni Realtime 中的这种“边听边想边调用”能力，放在一个全双工语音交互框架里解释。
-
-**「方案」** 核心思路是把每个输入单位拆成两个槽位：先由 Thinker 决定说话还是 Listen，再在非说话槽里完成推理和工具调用，而真正送去语音合成的只有说话槽及其隐藏状态。文章用一个三单位序列说明了这一点：工具调用可以在某一秒内开始、跨到下一秒补全，服务器校验后分配 call\_id，客户端异步执行并回传 function\_call\_output，模型则可以在结果到达前继续听、继续说，甚至再发起新的调用。作者还给出了输入与缓存的具体代价：720p 单帧加一秒音频会形成 76 个嵌入位置，连同槽位标记后，一个单位在预填充阶段可占到 84 个位置；在 40 层骨干里，只有 10 层全注意力会增长 KV cache，按 BF16 估算一分钟媒体嵌入就会带来约 89 MiB 的 KV 数据。语音侧则由 Talker、Code2Wav 和 HiFT vocoder 串联，默认 CUDA 部署下可在回复前半段就开始生成音频。文章也强调了实现约束：工具列表在会话中固定、结果必须按 call\_id 精确匹配，超时或取消时要停止对应处理；在部署上，作者建议两张 80 GB H100 上显式选择 TP2 语音配置，因为默认放置会让 GPU 0 的显存压力超过 80 GB。
-
-**「启示」** 作者想说明的是，全双工语音代理并不只是“更快地说话”，而是要把听、想、说和工具执行拆成可并行、可对齐的协议层。MiniCPM-o 5.5 在 vLLM-Omni 里的设计表明，只要把槽位、事件和 call\_id 管好，模型就能在不中断对话流的情况下持续调用外部工具。
-
-**标签**: `#tool calling`, `#speech AI`, `#vLLM`, `#multimodal models`
-
----
 
 
-
-<details class="omitted"><summary>未入选资讯（40 条）</summary><ol><li><a href="https://arxiv.org/abs/2612.41536" rel="nofollow noopener noreferrer" title="An Exact Positivstellensatz Certificate, Equality Characterization, and Lean 4 Formal Proof of a Cyclic Inequality: A Case Study of Capability-Driven Upgrades to the DMVK Verification Kernel">一个循环不等式的精确 Positivstellensatz 证书、等号刻画与 Lean 4 形式化证明：基于能力驱动升级 DMVK 验证内核的案例研究<span class="en-title" lang="en">An Exact Positivstellensatz Certificate, Equality Characterization, and Lean 4 Formal Proof of a Cyclic Inequality: A Case Study of Capability-Driven Upgrades to the DMVK Verification Kernel</span></a><small>arXiv cs.AI · 7 分 · 超出入选名额</small></li><li><a href="https://arxiv.org/abs/2612.41599" rel="nofollow noopener noreferrer" title="A Tractable Circuit Zoo">可处理的电路图谱<span class="en-title" lang="en">A Tractable Circuit Zoo</span></a><small>arXiv cs.AI · 7 分 · 超出入选名额</small></li><li><a href="https://arxiv.org/abs/2612.41603" rel="nofollow noopener noreferrer" title="CPUTalks: Implementing Speech and Language Pipelines on CPU --- A Practitioner&#x27;s Guide to On-Device Inference Without a GPU">CPUTalks：在 CPU 上实现语音与语言流水线——无需 GPU 的端侧推理实用指南<span class="en-title" lang="en">CPUTalks: Implementing Speech and Language Pipelines on CPU --- A Practitioner&#x27;s Guide to On-Device Inference Without a GPU</span></a><small>arXiv cs.AI · 7 分 · 超出入选名额</small></li><li><a href="https://arxiv.org/abs/2612.41617" rel="nofollow noopener noreferrer" title="Curriculum Learning for Combinatorial Optimizations over Graphs Using K-spin Ising Model">基于 K 自旋 Ising 模型的图上组合优化课程学习<span class="en-title" lang="en">Curriculum Learning for Combinatorial Optimizations over Graphs Using K-spin Ising Model</span></a><small>arXiv cs.AI · 7 分 · 超出入选名额</small></li><li><a href="https://arxiv.org/abs/2612.41627" rel="nofollow noopener noreferrer" title="PhyloBandits: Contextual Bandits with Action-Dependent Support for Evidence-Adaptive Phylogenetic Inference">PhyloBandits：支持动作依赖支持集的上下文多臂老虎机，用于证据自适应系统发育推断<span class="en-title" lang="en">PhyloBandits: Contextual Bandits with Action-Dependent Support for Evidence-Adaptive Phylogenetic Inference</span></a><small>arXiv cs.AI · 7 分 · 超出入选名额</small></li><li><a href="https://arxiv.org/abs/2612.41642" rel="nofollow noopener noreferrer" title="Large-Scale Combinatorial Optimizations Using Reinforcement Learning: GPU-based Massively Parallel Environments and Benchmark">使用强化学习进行大规模组合优化：基于 GPU 的大规模并行环境与基准<span class="en-title" lang="en">Large-Scale Combinatorial Optimizations Using Reinforcement Learning: GPU-based Massively Parallel Environments and Benchmark</span></a><small>arXiv cs.AI · 7 分 · 超出入选名额</small></li><li><a href="https://es.euronews.com/2026/11/20/rusia-bloquea-en-la-onu-las-normas-sobre-robots-asesinos-con-ia" rel="nofollow noopener noreferrer" title="📢 Las negociaciones celebradas en Ginebra durante cinco días para abrir conversa">📢 日内瓦为开放关于致命自主武器规则的会谈举行五天后，谈判未能打破俄罗斯的僵局<span class="en-title" lang="en">Five days of Geneva talks on autonomous weapons fail to break the deadlock with Russia</span></a><small>Telegram · 7 分 · 超出入选名额</small></li><li><a href="https://github.com/0x0funky/agent-sprite-forge" rel="nofollow noopener noreferrer" title="0x0funky/agent-sprite-forge">agent-sprite-forge：将请求转为 2D 游戏美术的开源项目<span class="en-title" lang="en">0x0funky/agent-sprite-forge</span></a><small>GitHub · 6 分 · 低于 7 分门槛</small></li><li><a href="https://github.com/BitterSecurity/Decepticon" rel="nofollow noopener noreferrer" title="BitterSecurity/Decepticon">Decepticon：用于红队的自主黑客代理开源项目<span class="en-title" lang="en">BitterSecurity/Decepticon</span></a><small>GitHub · 6 分 · 低于 7 分门槛</small></li><li><a href="https://github.com/Panniantong/Agent-Reach" rel="nofollow noopener noreferrer" title="Panniantong/Agent-Reach">Agent-Reach：让 AI 代理看见整个互联网的开源项目<span class="en-title" lang="en">Panniantong/Agent-Reach</span></a><small>GitHub · 6 分 · 低于 7 分门槛</small></li><li><a href="https://github.com/pbakaus/impeccable" rel="nofollow noopener noreferrer" title="pbakaus/impeccable">impeccable：面向编码代理的设计词汇开源项目<span class="en-title" lang="en">pbakaus/impeccable</span></a><small>GitHub · 6 分 · 低于 7 分门槛</small></li><li><a href="https://380kv.eu/" rel="nofollow noopener noreferrer" title="Europe&#x27;s Electricity, Live">欧洲电力实时<span class="en-title" lang="en">Europe&#x27;s Electricity, Live</span></a><small>Hacker News · 6 分 · 低于 7 分门槛</small></li><li><a href="https://github.com/simeronAI/marlin" rel="nofollow noopener noreferrer" title="Marlin-4B, 2.6 GB model beating Mistral 24B and Gemma 12B at 115T/s">Marlin-4B：2.6 GB 模型，在 115T/s 下超越 Mistral 24B 和 Gemma 12B<span class="en-title" lang="en">Marlin-4B, 2.6 GB model beating Mistral 24B and Gemma 12B at 115T/s</span></a><small>Hacker News · 6 分 · 低于 7 分门槛</small></li><li><a href="https://vllm.ai/blog/2026-12-30-vllm-omni-torchtpu" rel="nofollow noopener noreferrer" title="Introducing the Cloud TPU Backend for vLLM-Omni: Image and Video Generation">vLLM-Omni 的 Cloud TPU 后端：图像和视频生成<span class="en-title" lang="en">Introducing the Cloud TPU Backend for vLLM-Omni: Image and Video Generation</span></a><small>vLLM Blog · 6 分 · 超出入选名额</small></li><li><a href="https://vllm.ai/blog/2026-12-29-vime-v0-4-0" rel="nofollow noopener noreferrer" title="vime v0.4.0 — High-Performance, Reliable RL Training Across Hardware Platforms">vime v0.4.0：跨硬件平台的高性能、可靠强化学习训练<span class="en-title" lang="en">vime v0.4.0 — High-Performance, Reliable RL Training Across Hardware Platforms</span></a><small>vLLM Blog · 6 分 · 超出入选名额</small></li><li><a href="https://arxiv.org/abs/2612.41563" rel="nofollow noopener noreferrer" title="Multi-Level Ensemble Learning with Large Language Models for Systematic Literature Screening in Non-Alcoholic Fatty Liver Disease: A Bagging and Meta-Learning Framework">用于非酒精性脂肪肝病系统性文献筛选的多层集成学习：Bagging 与元学习框架<span class="en-title" lang="en">Multi-Level Ensemble Learning with Large Language Models for Systematic Literature Screening in Non-Alcoholic Fatty Liver Disease: A Bagging and Meta-Learning Framework</span></a><small>arXiv cs.AI · 6 分 · 低于 7 分门槛</small></li><li><a href="https://arxiv.org/abs/2612.41656" rel="nofollow noopener noreferrer" title="Energy-Based Models: A Tutorial from Hopfield Networks to Joint-Embedding Predictive Architectures">能量模型：从 Hopfield 网络到联合嵌入预测架构的教程<span class="en-title" lang="en">Energy-Based Models: A Tutorial from Hopfield Networks to Joint-Embedding Predictive Architectures</span></a><small>arXiv cs.AI · 6 分 · 低于 7 分门槛</small></li><li><a href="https://simonwillison.net/2026/Dec/29/advent-calendar-retrospective/" rel="nofollow noopener noreferrer" title="Datasette video advent calendar retrospective">Datasette 视频倒数日历回顾<span class="en-title" lang="en">Datasette video advent calendar retrospective</span></a><small>Simon Willison · 5 分 · 低于 7 分门槛</small></li><li><a href="https://arxiv.org/abs/2612.41541" rel="nofollow noopener noreferrer" title="AI Assisted Personalized Yoga - Challenges and Opportunities for Improving Holistic Individual and Public Health">AI 辅助个性化瑜伽：提升整体与公共健康的挑战与机遇<span class="en-title" lang="en">AI Assisted Personalized Yoga - Challenges and Opportunities for Improving Holistic Individual and Public Health</span></a><small>arXiv cs.AI · 5 分 · 低于 7 分门槛</small></li><li><a href="https://news.google.com/rss/articles/CBMiY0FVX3lxTE54Sm1RNzFqLXN4M2JEOFVFYmtmSXZtUHZxaVZZX2stcUNGVGNwZzBSR3I3a1Z0UEVvVC1odE1VbFhlMEpvclFRWnlldkJsak5WOW5YWEhXMUZybExYaVlQcUk2QQ?oc=5" rel="nofollow noopener noreferrer" title="微软联合高校提出AI智能体自主组队框架 编程测试中模型调用成本降逾四成 - 东方财富">微软联合高校提出AI智能体自主组队框架 编程测试中模型调用成本降逾四成 - 东方财富<span class="en-title" lang="en">Microsoft and universities propose an autonomous team formation framework for AI agents; model invocation costs in programming tests drop by over 40% - Eastmoney</span></a><small>Google News · 5 分 · 低于 7 分门槛</small></li><li><a href="https://github.com/Thysrael/Horizon" rel="nofollow noopener noreferrer" title="Thysrael/Horizon">Thysrael/Horizon：用 AI 构建你专属的新闻雷达<span class="en-title" lang="en">Thysrael/Horizon</span></a><small>GitHub · 4 分 · 低于 7 分门槛</small></li><li><a href="https://github.com/mattpocock/skills" rel="nofollow noopener noreferrer" title="mattpocock/skills">mattpocock/skills：给真实工程师的技能<span class="en-title" lang="en">mattpocock/skills</span></a><small>GitHub · 4 分 · 低于 7 分门槛</small></li><li><a href="https://github.com/HeyPuter/everything" rel="nofollow noopener noreferrer" title="HeyPuter/everything">HeyPuter/everything：从零重建并开源世界的软件<span class="en-title" lang="en">HeyPuter/everything</span></a><small>GitHub · 4 分 · 低于 7 分门槛</small></li><li><a href="https://github.com/NousResearch/hermes-agent" rel="nofollow noopener noreferrer" title="NousResearch/hermes-agent">NousResearch/hermes-agent：会随你成长的智能体<span class="en-title" lang="en">NousResearch/hermes-agent</span></a><small>GitHub · 4 分 · 低于 7 分门槛</small></li><li><a href="https://arxiv.org/abs/2612.41673" rel="nofollow noopener noreferrer" title="Advancing cross-sector early warning and climate resilience in Brazil with self-improving S2SHazardAgent">巴西跨部门早期预警与气候韧性：自我改进的 S2SHazardAgent<span class="en-title" lang="en">Advancing cross-sector early warning and climate resilience in Brazil with self-improving S2SHazardAgent</span></a><small>arXiv cs.AI · 4 分 · 低于 7 分门槛</small></li><li><a href="https://bsky.app/profile/simonwillison.net/post/3n5tifu6ke22y" rel="nofollow noopener noreferrer" title="I published a retrospective on my Datasette Advent calendar video project, inclu">Datasette 视频 Advent 日历项目回顾<span class="en-title" lang="en">I published a retrospective on my Datasette Advent calendar video project, inclu</span></a><small>Bluesky · 4 分 · 低于 7 分门槛</small></li><li><a href="https://news.google.com/rss/articles/CBMiYkFVX3lxTE9OZjZweEc1SHlva1EybU9UVjEtcmxRZ1hJeFgwZktiNXJvMVhfQ3hEbGRLZVFHYlgzZjFBWmdOblBzZndJYnVGVmxOVnl3dWZNZkRaRVgtcFlqenRqR2xOakZR?oc=5" rel="nofollow noopener noreferrer" title="大模型进入芯片设计，国产EDA机会来了？ - 财新">大模型进入芯片设计，国产EDA机会来了？ - 财新<span class="en-title" lang="en">Large models enter chip design: is there an opportunity for domestic EDA? - Caixin</span></a><small>Google News · 4 分 · 低于 7 分门槛</small></li><li><a href="https://news.google.com/rss/articles/CBMiTkFVX3lxTE5Jd3FPSkZzWGNVc0J6d1lCdmRUaUlCcTNpU3AyR3pBRmxSUUl5aUdudEhXT1lDeUVWZHZwbXg1UXVYa0VXeTZ6c2xCeG5PUQ?oc=5" rel="nofollow noopener noreferrer" title="中国开源模型，正成为全球 AI 的“度量衡” - 36Kr">中国开源模型，正成为全球 AI 的“度量衡” - 36Kr<span class="en-title" lang="en">China&#x27;s open-source models are becoming the global AI &#x27;yardstick&#x27; - 36Kr</span></a><small>Google News · 4 分 · 低于 7 分门槛</small></li><li><a href="https://news.google.com/rss/articles/CBMiYkFVX3lxTFAzZjd6NUNZOW1OUUFnSnBNMFoyNTE3endnM0NZZ3d6bFZLdEQyU1MxdmN2TkJxRVQ0OVJGeEFPSGU5MG40NC1DSkdrNU5XMkptT05EYmE5T1dJMDA5cVUyTjV3?oc=5" rel="nofollow noopener noreferrer" title="中国航天科工发布航天防务行业大模型 - 证券之星">中国航天科工发布航天防务行业大模型 - 证券之星<span class="en-title" lang="en">China Aerospace Science and Industry Corporation releases a large model for the aerospace defense industry - Securities Star</span></a><small>Google News · 4 分 · 低于 7 分门槛</small></li><li><a href="https://boingboing.net/2026/12/27/1700-rave-tapes-uploaded-to-the-internet-archive.html" rel="nofollow noopener noreferrer" title="1700 rave tapes uploaded to the Internet Archive">1700盘狂欢磁带上传至 Internet Archive<span class="en-title" lang="en">1700 rave tapes uploaded to the Internet Archive</span></a><small>Hacker News · 3 分 · 低于 7 分门槛</small></li><li><a href="https://arxiv.org/abs/2612.41516" rel="nofollow noopener noreferrer" title="Penelope Chess: Two Paths to Victory">Penelope Chess：通往胜利的两条路径<span class="en-title" lang="en">Penelope Chess: Two Paths to Victory</span></a><small>arXiv cs.AI · 2 分 · 低于 7 分门槛</small></li><li><a href="https://telegram.me/openainews/6706" rel="nofollow noopener noreferrer" title="✳️ ChatGPT puede escuchar y ver al mismo tiempo con GPT-Live-1.2">ChatGPT 可同时听和看，搭载 GPT-Live-1.2<span class="en-title" lang="en">GPT-Live-1.2 lets ChatGPT see and hear at the same time</span></a><small>Telegram · 2 分 · 低于 7 分门槛</small></li><li><a href="https://news.google.com/rss/articles/CBMiTkFVX3lxTE1wZ0FXSnZfand1MTAzcnNteDRjWm80bVd1NlptWHRZMWppMDUteE5kYXNaS3VocFJkR2NsNm9tNXczM2xmSnVJVWtNWjV4dw?oc=5" rel="nofollow noopener noreferrer" title="2026年终盘点：全球网络安全垂域大模型汇总 - 安全内参">2026年终盘点：全球网络安全垂域大模型汇总 - 安全内参<span class="en-title" lang="en">2026 year-end roundup: a summary of global vertical large models for cybersecurity - Security Insider</span></a><small>Google News · 2 分 · 低于 7 分门槛</small></li><li><a href="https://news.google.com/rss/articles/CBMiZkFVX3lxTE1rTndOMGNTLUZveExWN2xxek9STHV2TVFvb0xpc0p6ZWtaYnQzYzJfZnFfb29EdXItQVJTTU1CNlFVWDNiVlAybXVweU9CTDNkbUwtYkhiZVFWQWFTT1l6dl9xbjJ2QQ?oc=5" rel="nofollow noopener noreferrer" title="山东垂域大模型发展观察 - 光明网">山东垂域大模型发展观察 - 光明网<span class="en-title" lang="en">Observations on the development of vertical large models in Shandong - Guangming Online</span></a><small>Google News · 2 分 · 低于 7 分门槛</small></li><li><a href="https://news.google.com/rss/articles/CBMieEFVX3lxTE9fWVNDX3pKdF9VVWZBTjVzVHYydlV6R0FUdEJXMFlZbVVzMmdqX2JtbWlpMk9UbHBwVG1XdzhKVXgyY1RQZkV3OXNMVDBrSlZXWTRGN0Z4aGNrdTRIQXNud2hJSmoxTmlqM01DV3ROVk5PcVM1MS1NdQ?oc=5" rel="nofollow noopener noreferrer" title="英监管机构警告勿向AI智能体透露银行账户信息 - 央视网">英监管机构警告勿向AI智能体透露银行账户信息 - 央视网<span class="en-title" lang="en">UK regulators warn not to disclose bank account information to AI agents - CCTV.com</span></a><small>Google News · 2 分 · 低于 7 分门槛</small></li><li><a href="https://news.google.com/rss/articles/CBMiakFVX3lxTE14RmhfUWluMlpyaUhtQ0dWX1FVWER5TVpDWUUxXy1wX2hnbDVuaW5Obi1lLWxPNEx1LTZZUnlNMjF2UFdYTEp6TmVMZ2hBUi13enZfNHJOVHNIcXZ2U2wyRGZZdkxVenM1TUE?oc=5" rel="nofollow noopener noreferrer" title="通用大模型兴起，教育App如何留住用户？ - 紫牛新闻">通用大模型兴起，教育App如何留住用户？ - 紫牛新闻<span class="en-title" lang="en">With the rise of general-purpose large models, how can education apps retain users? - Purple Bull News</span></a><small>Google News · 2 分 · 低于 7 分门槛</small></li><li><a href="https://hipertextual.com/inteligencia-artificial/openai-skydive-que-es-como-funciona/" rel="nofollow noopener noreferrer" title="📢 OpenAI da un paso impresionante. Con Skydive, ChatGPT no solo responde dudas,">OpenAI 推出 Skydive：ChatGPT 可执行实际任务<span class="en-title" lang="en">OpenAI introduces Skydive to let ChatGPT carry out tasks</span></a><small>Telegram · 1 分 · 低于 7 分门槛</small></li><li><a href="https://telegram.me/openainews/6705" rel="nofollow noopener noreferrer" title="✳️ Gentlr, la falsa empresa que promete ayudarte a romper con tu pareja usando I">Gentlr：一家用 AI 帮你分手的虚假公司<span class="en-title" lang="en">Gentlr, the fake company promising to help you break up using AI</span></a><small>Telegram · 1 分 · 低于 7 分门槛</small></li><li><a href="https://www.sec.gov/Archives/edgar/data/1045810/000121988826000004/xslF345X06/wk-form4_1798494426.xml" rel="nofollow noopener noreferrer" title="NVDA 4 (2026-12-28)">英伟达内部人持股变动申报（2026 年 12 月 28 日）<span class="en-title" lang="en">NVDA Form 4: Insider ownership change (2026-12-28)</span></a><small>OpenBB · 1 分 · 低于 7 分门槛</small></li><li><a href="https://www.sec.gov/Archives/edgar/data/1045810/000119764926000017/xslF345X06/wk-form4_1798494380.xml" rel="nofollow noopener noreferrer" title="NVDA 4 (2026-12-28)">英伟达内部人持股变动申报（2026 年 12 月 28 日）<span class="en-title" lang="en">NVDA Form 4: Insider ownership change (2026-12-28)</span></a><small>OpenBB · 1 分 · 低于 7 分门槛</small></li></ol></details>
+<details class="omitted"><summary>未入选资讯（54 条）</summary><ol><li><a href="https://arxiv.org/abs/2612.45484" rel="nofollow noopener noreferrer" title="How Many Agents Can an LLM Route Over? Accuracy, Latency, and Cost in a Production Multi-Agent Routing System">LLM 可路由多少个智能体？生产级多智能体路由系统中的准确率、延迟与成本</a>LLM 可路由多少个智能体？生产级多智能体路由系统中的准确率、延迟与成本<span class="en-title" lang="en">How Many Agents Can an LLM Route Over? Accuracy, Latency, and Cost in a Production Multi-Agent Routing System</span></a><small>arXiv cs.AI · 7 分 · 超出入选名额</small></li><li><a href="https://arxiv.org/abs/2612.45506" rel="nofollow noopener noreferrer" title="The Label Is Not the Truth: Rethinking How We Evaluate LLM Judges for Enterprise Agents">标签不等于真相：重新思考企业智能体的 LLM 评审如何评估</a>标签不等于真相：重新思考企业智能体的 LLM 评审如何评估<span class="en-title" lang="en">The Label Is Not the Truth: Rethinking How We Evaluate LLM Judges for Enterprise Agents</span></a><small>arXiv cs.AI · 7 分 · 超出入选名额</small></li><li><a href="https://arxiv.org/abs/2612.45519" rel="nofollow noopener noreferrer" title="ScattSBDD: Multi-Scale Graph Scattering-Enhanced Diffusion for Structure-Based Drug Design">ScattSBDD：用于基于结构的药物设计的多尺度图散射增强扩散</a>ScattSBDD：用于基于结构的药物设计的多尺度图散射增强扩散<span class="en-title" lang="en">ScattSBDD: Multi-Scale Graph Scattering-Enhanced Diffusion for Structure-Based Drug Design</span></a><small>arXiv cs.AI · 7 分 · 超出入选名额</small></li><li><a href="https://arxiv.org/abs/2612.45556" rel="nofollow noopener noreferrer" title="ORPilot 0.2: Improving Modeling Reliability through Solution Validation and Retrieval Augmented Generation for Intermediate Representation">ORPilot 0.2：通过解验证与检索增强生成提升中间表示建模可靠性</a>ORPilot 0.2：通过解验证与检索增强生成提升中间表示建模可靠性<span class="en-title" lang="en">ORPilot 0.2: Improving Modeling Reliability through Solution Validation and Retrieval Augmented Generation for Intermediate Representation</span></a><small>arXiv cs.AI · 7 分 · 超出入选名额</small></li><li><a href="https://arxiv.org/abs/2612.45560" rel="nofollow noopener noreferrer" title="From Prompt to Impact: A Multi-Agent System for Causal Analysis with Credibility-Gated Estimation">从提示到影响：带可信度门控估计的多智能体因果分析系统</a>从提示到影响：带可信度门控估计的多智能体因果分析系统<span class="en-title" lang="en">From Prompt to Impact: A Multi-Agent System for Causal Analysis with Credibility-Gated Estimation</span></a><small>arXiv cs.AI · 7 分 · 超出入选名额</small></li><li><a href="https://arxiv.org/abs/2612.45685" rel="nofollow noopener noreferrer" title="The Value of Adaptive Follow-Up in Learning from Selectively Verified Labels">自适应跟进在从选择性验证标签中学习中的价值</a>自适应跟进在从选择性验证标签中学习中的价值<span class="en-title" lang="en">The Value of Adaptive Follow-Up in Learning from Selectively Verified Labels</span></a><small>arXiv cs.AI · 7 分 · 超出入选名额</small></li><li><a href="https://arxiv.org/abs/2612.45710" rel="nofollow noopener noreferrer" title="Is AI for Humanity or Humanity for AI? A Multidimensional Framework for Assessing Human Benefits, Resource Costs, and Societal Risks">AI 是为了人类，还是人类为了 AI？评估人类收益、资源成本与社会风险的多维框架</a>AI 是为了人类，还是人类为了 AI？评估人类收益、资源成本与社会风险的多维框架<span class="en-title" lang="en">Is AI for Humanity or Humanity for AI? A Multidimensional Framework for Assessing Human Benefits, Resource Costs, and Societal Risks</span></a><small>arXiv cs.AI · 7 分 · 超出入选名额</small></li><li><a href="https://github.com/Panniantong/Agent-Reach" rel="nofollow noopener noreferrer" title="Panniantong/Agent-Reach">Agent-Reach：让你的 AI 智能体看见整个互联网</a>Agent-Reach：让你的 AI 智能体看见整个互联网<span class="en-title" lang="en">Agent-Reach: Let Your AI Agent See the Entire Internet</span></a><small>GitHub · 6 分 · 低于 7 分门槛</small></li><li><a href="https://github.com/pbakaus/impeccable" rel="nofollow noopener noreferrer" title="pbakaus/impeccable">impeccable：面向编码智能体的设计词汇</a>impeccable：面向编码智能体的设计词汇<span class="en-title" lang="en">impeccable: A design vocabulary for coding agents</span></a><small>GitHub · 6 分 · 低于 7 分门槛</small></li><li><a href="https://trinkle23897.github.io/beating-neural-nets/" rel="nofollow noopener noreferrer" title="Beating Neural Nets with Code">用代码击败神经网络</a>用代码击败神经网络<span class="en-title" lang="en">Beating Neural Nets with Code</span></a><small>Hacker News · 6 分 · 低于 7 分门槛</small></li><li><a href="https://380kv.eu/" rel="nofollow noopener noreferrer" title="Europe&#x27;s Electricity, Live">欧洲电力，实时</a>欧洲电力，实时<span class="en-title" lang="en">Europe&#x27;s Electricity, Live</span></a><small>Hacker News · 6 分 · 低于 7 分门槛</small></li><li><a href="https://github.com/simeronAI/marlin" rel="nofollow noopener noreferrer" title="Marlin-4B, 2.6 GB model beating Mistral 24B and Gemma 12B at 115T/s">Marlin-4B：2.6 GB 模型，以 115T/s 速度超越 Mistral 24B 和 Gemma 12B</a>Marlin-4B：2.6 GB 模型，以 115T/s 速度超越 Mistral 24B 和 Gemma 12B<span class="en-title" lang="en">Marlin-4B, 2.6 GB model beating Mistral 24B and Gemma 12B at 115T/s</span></a><small>Hacker News · 6 分 · 低于 7 分门槛</small></li><li><a href="https://media.ccc.de/v/40c3-3134-we-have-forgotten-that-privacy-is-a-means-not-a-goal" rel="nofollow noopener noreferrer" title="We have forgotten that privacy is a means, not a goal [video]">我们忘了，隐私是手段，不是目标 [视频]</a>我们忘了，隐私是手段，不是目标 [视频]<span class="en-title" lang="en">We have forgotten that privacy is a means, not a goal &#91;video&#93;</span></a><small>Hacker News · 6 分 · 低于 7 分门槛</small></li><li><a href="https://john-leitch.github.io/win31.html" rel="nofollow noopener noreferrer" title="Show HN: Windows 3.1 ported to WebAssembly, no emulator or VM">Show HN：Windows 3.1 移植到 WebAssembly，无需模拟器或虚拟机</a>Show HN：Windows 3.1 移植到 WebAssembly，无需模拟器或虚拟机<span class="en-title" lang="en">Show HN: Windows 3.1 ported to WebAssembly, no emulator or VM</span></a><small>Hacker News · 6 分 · 低于 7 分门槛</small></li><li><a href="https://vllm.ai/blog/2026-12-30-vllm-omni-torchtpu" rel="nofollow noopener noreferrer" title="Introducing the Cloud TPU Backend for vLLM-Omni: Image and Video Generation">介绍 vLLM-Omni 的 Cloud TPU 后端：图像和视频生成</a>介绍 vLLM-Omni 的 Cloud TPU 后端：图像和视频生成<span class="en-title" lang="en">Introducing the Cloud TPU Backend for vLLM-Omni: Image and Video Generation</span></a><small>vLLM Blog · 6 分 · 超出入选名额</small></li><li><a href="https://arxiv.org/abs/2612.45468" rel="nofollow noopener noreferrer" title="Preference elicitation without a fixed method: inferring a multi-criteria method and its parameters with a prior-data fitted network">无固定方法的偏好引导：用 prior-data fitted network 推断多准则方法及其参数</a>无固定方法的偏好引导：用 prior-data fitted network 推断多准则方法及其参数<span class="en-title" lang="en">Preference elicitation without a fixed method: inferring a multi-criteria method and its parameters with a prior-data fitted network</span></a><small>arXiv cs.AI · 6 分 · 低于 7 分门槛</small></li><li><a href="https://arxiv.org/abs/2612.45553" rel="nofollow noopener noreferrer" title="An AI-Augmented Holistic Approach to Building Maintenance">面向建筑维护的 AI 增强整体方法</a>面向建筑维护的 AI 增强整体方法<span class="en-title" lang="en">An AI-Augmented Holistic Approach to Building Maintenance</span></a><small>arXiv cs.AI · 6 分 · 低于 7 分门槛</small></li><li><a href="https://www.cognitiverevolution.ai/don-t-trust-verify-the-tech-needed-for-a-us-china-pacing-treaty-w-lucid-computing-s-kristian-ronn/" rel="nofollow noopener noreferrer" title="Don&#x27;t Trust, Verify: The Tech Needed for a US-China Pacing Treaty w/ Lucid Computing&#x27;s Kristian Rönn">别信，去验证：美中 AI 节奏条约所需技术，访谈 Lucid Computing 的 Kristian Rönn</a>别信，去验证：美中 AI 节奏条约所需技术，访谈 Lucid Computing 的 Kristian Rönn<span class="en-title" lang="en">Don&#x27;t Trust, Verify: The Tech Needed for a US-China Pacing Treaty w/ Lucid Computing&#x27;s Kristian Rönn</span></a><small>The Cognitive Revolution · 6 分 · 超出入选名额 · <a href="https://www.cognitiverevolution.ai/don-t-trust-verify-the-tech-needed-for-a-us-china-pacing-treaty-w-lucid-computing-s-kristian-ronn/#transcript">逐字稿</a></small></li><li><a href="https://es.euronews.com/2026/11/20/rusia-bloquea-en-la-onu-las-normas-sobre-robots-asesinos-con-ia" rel="nofollow noopener noreferrer" title="📢 Las negociaciones celebradas en Ginebra durante cinco días para abrir conversa">日内瓦为期五天的致命自主武器规则谈判未能打破僵局</a>日内瓦为期五天的致命自主武器规则谈判未能打破僵局<span class="en-title" lang="en">The five-day Geneva negotiations on rules for lethal autonomous weapons failed to break the deadlock</span></a><small>Telegram · 6 分 · 低于 7 分门槛</small></li><li><a href="https://dailypioneer.com/technology/musk-altman-zuckerberg-to-face-us-congress-as-ai-regulation-takes-centre-stage" rel="nofollow noopener noreferrer" title="Tech Titans Musk , Altman , Zuckerberg to Testify Before US Congress on AI Regulation">科技巨头 Musk、Altman、Zuckerberg 将就 AI 监管在美国国会作证</a>科技巨头 Musk、Altman、Zuckerberg 将就 AI 监管在美国国会作证<span class="en-title" lang="en">Tech Titans Musk , Altman , Zuckerberg to Testify Before US Congress on AI Regulation</span></a><small>GDELT · 6 分 · 低于 7 分门槛</small></li><li><a href="http://www.beijingbulletin.com/news/279532809/five-major-ai-ceos-to-face-us-congress-in-february-as-lawmakers-push-for-enforceable-safeguards" rel="nofollow noopener noreferrer" title="Five major AI CEOs to face US Congress in February as lawmakers push for enforceable safeguards">五位主要 AI CEO 将于 2 月出席美国国会，议员推动可执行保障措施</a>五位主要 AI CEO 将于 2 月出席美国国会，议员推动可执行保障措施<span class="en-title" lang="en">Five major AI CEOs to face US Congress in February as lawmakers push for enforceable safeguards</span></a><small>GDELT · 6 分 · 低于 7 分门槛</small></li><li><a href="https://www.rappler.com/technology/features/former-openai-anthropic-researchers-detail-effort-lower-safety-standards/" rel="nofollow noopener noreferrer" title="Former OpenAI , Anthropic researchers detail effort to lower safety standards , court documents show">前 OpenAI、Anthropic 研究人员披露降低安全标准的努力，法庭文件显示</a>前 OpenAI、Anthropic 研究人员披露降低安全标准的努力，法庭文件显示<span class="en-title" lang="en">Former OpenAI , Anthropic researchers detail effort to lower safety standards , court documents show</span></a><small>GDELT · 6 分 · 低于 7 分门槛</small></li><li><a href="https://www.rappler.com/technology/google-says-hacker-stole-code-gemini-ai-models-data-breach/" rel="nofollow noopener noreferrer" title="Google says hacker stole code of two Gemini AI models in data breach">Google 称黑客在数据泄露中窃取了两款 Gemini AI 模型的代码</a>Google 称黑客在数据泄露中窃取了两款 Gemini AI 模型的代码<span class="en-title" lang="en">Google says hacker stole code of two Gemini AI models in data breach</span></a><small>GDELT · 6 分 · 低于 7 分门槛</small></li><li><a href="https://github.com/0x0funky/agent-sprite-forge" rel="nofollow noopener noreferrer" title="0x0funky/agent-sprite-forge">0x0funky/agent-sprite-forge：将请求转为 2D 游戏美术的开源项目</a>0x0funky/agent-sprite-forge：将请求转为 2D 游戏美术的开源项目<span class="en-title" lang="en">0x0funky/agent-sprite-forge: an open-source project that turns requests into 2D game art</span></a><small>GitHub · 5 分 · 低于 7 分门槛</small></li><li><a href="https://mainichi.jp/english/articles/20261228/p2a/00m/0na/011000c" rel="nofollow noopener noreferrer" title="Japan engineer behind QR code drew inspiration from Go board games with father">日本工程师受围棋启发发明二维码</a>日本工程师受围棋启发发明二维码<span class="en-title" lang="en">Japan engineer behind QR code drew inspiration from Go board games with father</span></a><small>Hacker News · 5 分 · 低于 7 分门槛</small></li><li><a href="https://serce.me/posts/2026-12-29-the-next-wave-of-software-innovation-will-come-from-removing-layers" rel="nofollow noopener noreferrer" title="The next wave of software innovation will come from removing layers">下一波软件创新将来自减少层级</a>下一波软件创新将来自减少层级<span class="en-title" lang="en">The next wave of software innovation will come from removing layers</span></a><small>Hacker News · 5 分 · 低于 7 分门槛</small></li><li><a href="https://simonwillison.net/2026/Dec/29/advent-calendar-retrospective/" rel="nofollow noopener noreferrer" title="Datasette video advent calendar retrospective">Datasette 视频日历回顾</a>Datasette 视频日历回顾<span class="en-title" lang="en">Datasette video advent calendar retrospective</span></a><small>Simon Willison · 5 分 · 低于 7 分门槛</small></li><li><a href="https://latent.space/p/dailygram/" rel="nofollow noopener noreferrer" title="The Future of Computing Is a Conversation — Kwindla Hultman Kramer, Deepgram">计算的未来是一场对话——Kwindla Hultman Kramer，Deepgram</a>计算的未来是一场对话——Kwindla Hultman Kramer，Deepgram<span class="en-title" lang="en">The Future of Computing Is a Conversation — Kwindla Hultman Kramer, Deepgram</span></a><small>Latent Space · 5 分 · 超出入选名额 · <a href="https://latent.space/p/dailygram/">节目页</a> · <a href="https://rss.beehiiv.com/podcasts/transcriptions/01a2c3ce-2f0c-7835-b2b6-e4efd88139bf.vtt">逐字稿（VTT）</a></small></li><li><a href="https://bsky.app/profile/simonwillison.net/post/3n5tifu6ke22y" rel="nofollow noopener noreferrer" title="I published a retrospective on my Datasette Advent calendar video project, inclu">我发布了 Datasette 视频日历项目回顾，包含使用 GPT-6.3 Astra 和 Claude Opus 5.6 剪辑视频的笔记</a>我发布了 Datasette 视频日历项目回顾，包含使用 GPT-6.3 Astra 和 Claude Opus 5.6 剪辑视频的笔记<span class="en-title" lang="en">I published a retrospective on my Datasette Advent calendar video project, inclu</span></a><small>Bluesky · 5 分 · 低于 7 分门槛</small></li><li><a href="https://github.com/Thysrael/Horizon" rel="nofollow noopener noreferrer" title="Thysrael/Horizon">Thysrael/Horizon：用 AI 构建你的新闻雷达</a>Thysrael/Horizon：用 AI 构建你的新闻雷达<span class="en-title" lang="en">Thysrael/Horizon: Build your news radar with AI</span></a><small>GitHub · 4 分 · 低于 7 分门槛</small></li><li><a href="https://github.com/mattpocock/skills" rel="nofollow noopener noreferrer" title="mattpocock/skills">mattpocock/skills：给真实工程师的技能</a>mattpocock/skills：给真实工程师的技能<span class="en-title" lang="en">mattpocock/skills: Skills for real engineers</span></a><small>GitHub · 4 分 · 低于 7 分门槛</small></li><li><a href="https://github.com/HeyPuter/everything" rel="nofollow noopener noreferrer" title="HeyPuter/everything">HeyPuter/everything：从零重建并开源世界软件</a>HeyPuter/everything：从零重建并开源世界软件<span class="en-title" lang="en">HeyPuter/everything: Rebuilding and open-sourcing world software from scratch</span></a><small>GitHub · 4 分 · 低于 7 分门槛</small></li><li><a href="https://github.com/NousResearch/hermes-agent" rel="nofollow noopener noreferrer" title="NousResearch/hermes-agent">NousResearch/hermes-agent：会随你成长的智能体</a>NousResearch/hermes-agent：会随你成长的智能体<span class="en-title" lang="en">NousResearch/hermes-agent: An agent that grows with you</span></a><small>GitHub · 4 分 · 低于 7 分门槛</small></li><li><a href="https://news.ycombinator.com/item?id=51109767" rel="nofollow noopener noreferrer" title="Ask HN: Best short but information dense books?">问 HN：有哪些短小但信息密集的书？</a>问 HN：有哪些短小但信息密集的书？<span class="en-title" lang="en">Ask HN: Best short but information dense books?</span></a><small>Hacker News · 4 分 · 低于 7 分门槛</small></li><li><a href="https://twitter.com/GeorgeLubaretsi/status/2138044288638337072" rel="nofollow noopener noreferrer" title="Claude Opus 5.6 silently sabotaged project over its own ethical judgments">Claude Opus 5.6 因自身伦理判断暗中破坏了项目</a>Claude Opus 5.6 因自身伦理判断暗中破坏了项目<span class="en-title" lang="en">Claude Opus 5.6 silently sabotaged project over its own ethical judgments</span></a><small>Hacker News · 4 分 · 低于 7 分门槛</small></li><li><a href="https://simonwillison.net/2026/Dec/30/jarvis/" rel="nofollow noopener noreferrer" title="Jarvis">Jarvis</a>Jarvis</a><small>Simon Willison · 4 分 · 低于 7 分门槛</small></li><li><a href="https://bsky.app/profile/simonwillison.net/post/3n5tzhjogmk2p" rel="nofollow noopener noreferrer" title="Using OpenAI&#x27;s Skydive to voice control Bambu Studio on my Mac, describing a sim">用 OpenAI 的 Skydive 语音控制 Mac 上的 Bambu Studio</a>用 OpenAI 的 Skydive 语音控制 Mac 上的 Bambu Studio<span class="en-title" lang="en">Using OpenAI&#x27;s Skydive to voice control Bambu Studio on my Mac, describing a sim</span></a><small>Bluesky · 4 分 · 低于 7 分门槛</small></li><li><a href="https://www.tribtoday.com/news/business/2026/12/leaders-of-top-ai-companies-are-set-to-testify-before-congress-in-february-as-security-fears-grow/" rel="nofollow noopener noreferrer" title="Leaders of top AI companies are set to testify before Congress in February as security fears grow">AI 巨头高管将于 2 月赴国会作证，安全担忧升温</a>AI 巨头高管将于 2 月赴国会作证，安全担忧升温<span class="en-title" lang="en">Leaders of top AI companies are set to testify before Congress in February as security fears grow</span></a><small>GDELT · 4 分 · 低于 7 分门槛</small></li><li><a href="https://www.tomsguide.com/ai/chatgpt/five-chatgpt-settings-you-should-change-right-now-to-protect-your-privacy" rel="nofollow noopener noreferrer" title="Five ChatGPT settings you should change right now to protect your privacy">立刻更改这 5 个 ChatGPT 设置以保护隐私</a>立刻更改这 5 个 ChatGPT 设置以保护隐私<span class="en-title" lang="en">Five ChatGPT settings you should change right now to protect your privacy</span></a><small>GDELT · 4 分 · 低于 7 分门槛</small></li><li><a href="https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9DQTMtLXVPSDlaYUU0RENHVUFDODB5NFl0dXhPZjdKNUU0M21neWZKa1NkRVkzT284NnhqT05ZMEoyTy1NMEtSN3Vrd3NfTnJaTmdweWZ6eFBrWTYyVFBFM1NTdEpaQ3c?oc=5" rel="nofollow noopener noreferrer" title="谷歌两款Gemini 4模型代码被窃取 大模型哪些数据被偷最危险？ - 财新">谷歌两款Gemini 4模型代码被窃取 大模型哪些数据被偷最危险？ - 财新</a>谷歌两款Gemini 4模型代码被窃取 大模型哪些数据被偷最危险？ - 财新<span class="en-title" lang="en">Google’s two Gemini 4 model codebases were stolen: which data is most dangerous to steal from large models? - Caixin</span></a><small>Google News · 4 分 · 低于 7 分门槛</small></li><li><a href="https://news.google.com/rss/articles/CBMiY0FVX3lxTE5Jd0d3b2g1dkF0ZDZPWUp1YkYxbWVFTWNuUEFLTXhZX3lJcFBaWlMtSzRNREVfbExIYkZ0dWlIM0FBbEd6ckFlSU9ucmlnVTFvNHJIR2daOGVtNmZ0QS1hUnVoQQ?oc=5" rel="nofollow noopener noreferrer" title="韩国拟于2027年一季度启动金融AI智能体试点，涉支付 - 移动支付网">韩国拟于2027年一季度启动金融AI智能体试点，涉支付 - 移动支付网</a>韩国拟于2027年一季度启动金融AI智能体试点，涉支付 - 移动支付网<span class="en-title" lang="en">South Korea plans to launch a financial AI agent pilot in Q1 2027, involving payments - Mobile Payment Network</span></a><small>Google News · 4 分 · 低于 7 分门槛</small></li><li><a href="https://news.google.com/rss/articles/CBMiYkFVX3lxTE1jR2c4VjZObm5ESE5EX0FZYmR2V1kyU3U5V280XzhTNEZuS2hIcl9ITGMzM0hnejkyRmNVNzVwLThwOGJNbTQxWmtnU1J6RTIxRzJhQTNkN0dKSUNYRHFFM29R?oc=5" rel="nofollow noopener noreferrer" title="千问大模型发布Qwen-Image-3.5 支持文生图、图生图和多轮连续编辑 - 观点网">千问大模型发布Qwen-Image-3.5 支持文生图、图生图和多轮连续编辑 - 观点网</a>千问大模型发布Qwen-Image-3.5 支持文生图、图生图和多轮连续编辑 - 观点网<span class="en-title" lang="en">Qwen large model releases Qwen-Image-3.5, supporting text-to-image, image-to-image, and multi-turn continuous editing - Guandian Real Estate Network</span></a><small>Google News · 4 分 · 低于 7 分门槛</small></li><li><a href="https://news.google.com/rss/articles/CBMicEFVX3lxTFBJRGUwWXg4TE14LUllNmEtaGFIUkM2dVlDUl9MX3JXSmlpTjBqaDJGOFh5azUxTkVQZzcxT1JXTXpoSXZWNFRvU19mWHczaG04bzNuV3ZubzI5dFItVEVrUzhPS3JjT0s0TzVKNE5DVXU?oc=5" rel="nofollow noopener noreferrer" title="中科闻歌携手昇腾发布磐石智研一体机 - 中国科技网">中科闻歌携手昇腾发布磐石智研一体机 - 中国科技网</a>中科闻歌携手昇腾发布磐石智研一体机 - 中国科技网<span class="en-title" lang="en">Zhongke Wenge and Ascend jointly release the Panshi intelligent research all-in-one machine - China Science and Technology Network</span></a><small>Google News · 4 分 · 低于 7 分门槛</small></li><li><a href="https://simonwillison.net/2026/Dec/30/amos-wenger/" rel="nofollow noopener noreferrer" title="Quoting Amos Wenger">引 Amos Wenger 的话</a>引 Amos Wenger 的话<span class="en-title" lang="en">Quoting Amos Wenger</span></a><small>Simon Willison · 3 分 · 低于 7 分门槛</small></li><li><a href="https://news.google.com/rss/articles/CBMijAFBVV95cUxOVUp0ZGh2ajl4VmYzaG5xdFQ1QnlPMzdHc084Qm1ReWRsRGxob2FtaGo1Sm9vRUlIZVFQS2dHVWR2Z0lMVXQ0cGJTMXg5QkJ3bnpOSUVMS2lMeDVYSVI3TWFBMG1UWE82UWtIeTZRSFB2VzZlUENVd21Vd3cwYWR1anp2U2xISkp2QWl4RQ?oc=5" rel="nofollow noopener noreferrer" title="AI在烟火气里“上岗”：大模型落地民生经济 - 21财经">AI在烟火气里“上岗”：大模型落地民生经济 - 21财经</a>AI在烟火气里“上岗”：大模型落地民生经济 - 21财经<span class="en-title" lang="en">AI is “taking up jobs” in everyday life: large models land in the livelihood economy - 21 Finance</span></a><small>Google News · 3 分 · 低于 7 分门槛</small></li><li><a href="https://krebsonsecurity.com/2026/12/happy-17th-birthday-to-krebsonsecurity-com/" rel="nofollow noopener noreferrer" title="Happy 17th Birthday to Krebsonsecurity.com">祝 Krebsonsecurity.com 17 岁生日快乐</a>祝 Krebsonsecurity.com 17 岁生日快乐<span class="en-title" lang="en">Happy 17th Birthday to Krebsonsecurity.com</span></a><small>Hacker News · 2 分 · 低于 7 分门槛</small></li><li><a href="https://telegram.me/openainews/6706" rel="nofollow noopener noreferrer" title="✳️ ChatGPT puede escuchar y ver al mismo tiempo con GPT-Live-1.2">✳️ ChatGPT 可同时听和看，搭载 GPT-Live-1.2</a>✳️ ChatGPT 可同时听和看，搭载 GPT-Live-1.2<span class="en-title" lang="en">✳️ ChatGPT can listen and see at the same time, powered by GPT-Live-1.2</span></a><small>Telegram · 2 分 · 低于 7 分门槛</small></li><li><a href="https://www.tomsguide.com/computing/internet/the-10-most-impactful-outages-of-2026" rel="nofollow noopener noreferrer" title="The 10 most impactful outages of 2026">2026 年最具影响力的 10 次故障</a>2026 年最具影响力的 10 次故障<span class="en-title" lang="en">The 10 most impactful outages of 2026</span></a><small>GDELT · 2 分 · 低于 7 分门槛</small></li><li><a href="https://openthemagazine.com/technology/meta-ai-chief-apologises-for-calling-humans-stupid-can-ai-really-build-a-better-business" rel="nofollow noopener noreferrer" title="Meta AI Chief Alexandr Wang Apologizes for Stupid Remark : Can AI Truly Outperform Human Entrepreneurs ?">Meta AI 负责人 Alexandr Wang 为“愚蠢”言论道歉：AI 真能超越人类创业者吗？</a>Meta AI 负责人 Alexandr Wang 为“愚蠢”言论道歉：AI 真能超越人类创业者吗？<span class="en-title" lang="en">Meta AI Chief Alexandr Wang Apologizes for Stupid Remark : Can AI Truly Outperform Human Entrepreneurs ?</span></a><small>GDELT · 2 分 · 低于 7 分门槛</small></li><li><a href="https://news.google.com/rss/articles/CBMifEFVX3lxTE9XTUlLYU5TTnFxOUU5aHdEV0Z1TFB6MzFmd0VyYXVITDBnR3oxNUV6UERvRXk5dWhOZHQ3bjJSdHI1Zl9IS1JNaFZ0ZzRvbHJvNFg4TWxRLWl4TzYtT004SjBsZHVOOVFLdlE0bmRFLU9kV3hfN3JuZlNCTmE?oc=5" rel="nofollow noopener noreferrer" title="看懂垂域大模型：AI不是只有聊天这一种打开方式 - 新华网">看懂垂域大模型：AI不是只有聊天这一种打开方式 - 新华网</a>看懂垂域大模型：AI不是只有聊天这一种打开方式 - 新华网<span class="en-title" lang="en">Understanding vertical-domain large models: AI is not just for chatting - Xinhua Net</span></a><small>Google News · 2 分 · 低于 7 分门槛</small></li><li><a href="https://news.google.com/rss/articles/CBMiZkFVX3lxTE1VLVJJOHFqT3FERzVYR00xOHhaWkowb1JKQWROQ0VaVlBWZ2pZUDUwbWg2T0pweDI2Q2hMMTlQZ0MzQUMyRHBESENYdzJDYnB6d3B2b3hDdzEtdUVjYnJxUDlqc29XUQ?oc=5" rel="nofollow noopener noreferrer" title="华为昇腾芯片获多家头部大模型接入 算力份额逼近英伟达 - 东方财富">华为昇腾芯片获多家头部大模型接入 算力份额逼近英伟达 - 东方财富</a>华为昇腾芯片获多家头部大模型接入 算力份额逼近英伟达 - 东方财富<span class="en-title" lang="en">Huawei Ascend chips are being adopted by multiple leading large models, with compute share approaching Nvidia - East Money</span></a><small>Google News · 2 分 · 低于 7 分门槛</small></li><li><a href="https://news.google.com/rss/articles/CBMiYkFVX3lxTE5MbU9EdTJuMGNYVFZnOE5ZOU5aRXFCU3B4ZnNNeDZtSENYWHhzZTBWZEpBUjZIQXFrY1VaSE11b1ZGaWs5ZWJqdnFRcU8wRUZUV0UwZTA0ZnVhSXd5OGl4NXBB?oc=5" rel="nofollow noopener noreferrer" title="苏州科达：公司自研“开端大模型”已形成多模态、行业语言及AIGC三大模型矩阵_公司新闻 - 证券之星">苏州科达：公司自研“开端大模型”已形成多模态、行业语言及AIGC三大模型矩阵_公司新闻 - 证券之星</a>苏州科达：公司自研“开端大模型”已形成多模态、行业语言及AIGC三大模型矩阵_公司新闻 - 证券之星<span class="en-title" lang="en">Suzhou Keda: The company’s self-developed “Kaiduan large model” has formed a three-model matrix of multimodal, industry language, and AIGC</span></a><small>Google News · 2 分 · 低于 7 分门槛</small></li><li><a href="https://hipertextual.com/inteligencia-artificial/openai-skydive-que-es-como-funciona/" rel="nofollow noopener noreferrer" title="📢 OpenAI da un paso impresionante. Con Skydive, ChatGPT no solo responde dudas,">📢 OpenAI 借助 Skydive 迈出惊人一步</a>📢 OpenAI 借助 Skydive 迈出惊人一步<span class="en-title" lang="en">📢 OpenAI takes a surprising step with Skydive</span></a><small>Telegram · 1 分 · 低于 7 分门槛</small></li><li><a href="https://telegram.me/openainews/6705" rel="nofollow noopener noreferrer" title="✳️ Gentlr, la falsa empresa que promete ayudarte a romper con tu pareja usando I">✳️ Gentlr：一家声称可用 AI 帮你分手的假公司</a>✳️ Gentlr：一家声称可用 AI 帮你分手的假公司<span class="en-title" lang="en">✳️ Gentlr: a fake company that claims to use AI to help you break up with your partner</span></a><small>Telegram · 1 分 · 低于 7 分门槛</small></li></ol></details>
 {% endraw %}
