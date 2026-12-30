@@ -19,7 +19,9 @@ permalink: /archive/
   <li><a href="{{ post.url | relative_url }}">
     <time datetime="{{ date }}">{{ date }} · 星期{{ weekdays[day] }}</time>
     {% if entries.size > 1 %}<small>{{ entries.size | minus: 1 }} 条资讯</small>
-    <span>{{ highlight }}</span>{% endif %}
+    <span>{{ highlight }}</span>
+    {% assign bilingual = entries[1] | split: 'lang="en">' %}
+    {% if bilingual.size > 1 %}<span class="en-title" lang="en">{{ bilingual[1] | split: '</span>' | first | strip_html }}</span>{% endif %}{% endif %}
   </a></li>
 {% endfor %}
 </ol>
