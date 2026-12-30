@@ -9,6 +9,8 @@ permalink: /2026-12-30/
 {% raw %}
 > 从 64 条内容中筛选出 9 条重要资讯。
 
+<section id="podcasts"><h2>AI 播客 · Podcasts（2 期）</h2><ul><li><strong>The Cognitive Revolution</strong> · <a href="https://www.cognitiverevolution.ai/don-t-trust-verify-the-tech-needed-for-a-us-china-pacing-treaty-w-lucid-computing-s-kristian-ronn/#transcript">逐字稿</a><br><a href="https://www.cognitiverevolution.ai/don-t-trust-verify-the-tech-needed-for-a-us-china-pacing-treaty-w-lucid-computing-s-kristian-ronn/" rel="nofollow noopener noreferrer" title="Don&#x27;t Trust, Verify: The Tech Needed for a US-China Pacing Treaty w/ Lucid Computing&#x27;s Kristian Rönn">别信，去验证：美中 AI 节奏条约所需技术，访谈 Lucid Computing 的 Kristian Rönn<span class="en-title" lang="en">Don&#x27;t Trust, Verify: The Tech Needed for a US-China Pacing Treaty w/ Lucid Computing&#x27;s Kristian Rönn</span></a></li><li><strong>Latent Space</strong> · <a href="https://latent.space/p/dailygram/">节目页</a> · <a href="https://rss.beehiiv.com/podcasts/transcriptions/01a2c3ce-2f0c-7835-b2b6-e4efd88139bf.vtt">逐字稿（VTT）</a><br><a href="https://latent.space/p/dailygram/" rel="nofollow noopener noreferrer" title="The Future of Computing Is a Conversation — Kwindla Hultman Kramer, Deepgram">计算的未来是一场对话——Kwindla Hultman Kramer，Deepgram<span class="en-title" lang="en">The Future of Computing Is a Conversation — Kwindla Hultman Kramer, Deepgram</span></a></li></ul></section>
+
 ---
 
 **科技新闻**
